@@ -1,0 +1,19 @@
+# Environment
+.env
+*.json
+!catalog.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+venv/
+ENV/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+out*.txt
