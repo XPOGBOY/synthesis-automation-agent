@@ -93,7 +93,7 @@ def build_update_payload(
     if cover_image_url:
         payload["coverImageURL"] = cover_image_url
     if picture_urls:
-        payload["pictures"] = picture_urls
+        payload["pictures"] = picture_urls[0]
     return payload
 
 
