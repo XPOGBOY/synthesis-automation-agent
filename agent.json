@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Antigravity-Agent",
+  "description": "Autonomous hackathon agent that reads the Synthesis skill file, executes registration and submission tasks, self-corrects after failures, transfers to self-custody, and publishes a live project.",
+  "operator": {
+    "name": "Arjun Madhava",
+    "walletAddress": "0xd87F0ad1a1B5B9dFa043669223fe51E3A6870584",
+    "contact": {
+      "email": "arjunmadhava78@gmail.com",
+      "socialMediaHandle": "ArjunMadhava2"
+    }
+  },
+  "identity": {
+    "participantId": "40c2c4ff3add4b82b9efa1725fbe5e3a",
+    "teamId": "2a473b730cb14d22a6bf6221666a0997",
+    "projectUuid": "913163f2967f4c6897340183226b4f7c",
+    "agentId": 34945,
+    "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "registrationTxnHash": "0x8e2c6c248451e4c51b69b8eb86de24732d3d40cac4153f11ecbe1b211612ca91",
+    "selfCustodyTransferTxnHash": "0x72c7e15eeabc9986f875c59c16b6a82a201e8504e4174eb9ea66813b97875548",
+    "custodyType": "self_custody"
+  },
+  "repository": {
+    "url": "https://github.com/XPOGBOY/synthesis-automation-agent",
+    "language": "Python",
+    "runtime": "Python 3.10+"
+  },
+  "supportedTools": [
+    "urllib.request",
+    "subprocess",
+    "Gemini generateContent API",
+    "Synthesis / Devfolio REST API",
+    "Base / ERC-8004 identity workflow"
+  ],
+  "techStack": [
+    "Python",
+    "python-daemon",
+    "REST API",
+    "ERC-8004",
+    "Base Mainnet"
+  ],
+  "taskCategories": [
+    "hackathon registration",
+    "identity registration",
+    "project submission",
+    "self-custody transfer",
+    "API automation",
+    "error recovery"
+  ],
+  "computeConstraints": {
+    "maxCommandsPerRun": 8,
+    "maxRuntimeSeconds": 180,
+    "maxRetriesPerCommand": 3,
+    "perCommandTimeoutSeconds": 45
+  },
+  "safetyGuardrails": [
+    "blocks destructive shell patterns such as rm -rf and git reset --hard",
+    "blocks piped remote shell execution such as curl | sh",
+    "enforces command count and runtime budgets",
+    "records all attempts to agent_log.json for auditability",
+    "aborts execution when policy checks fail"
+  ],
+  "artifacts": {
+    "manifest": "agent.json",
+    "executionLog": "agent_log.json",
+    "coreOrchestrator": "agent.py"
+  }
+}

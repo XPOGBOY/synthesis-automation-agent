@@ -1,74 +1,71 @@
+import argparse
 import json
-import urllib.request
 import os
-import sys
 
-def init_transfer(target_address):
-    api_key = "sk-synth-09d83e58f7c583d7b83adf4b1a5d540fcc2e2bafaeb7be19"
-    url = "https://synthesis.devfolio.co/participants/me/transfer/init"
-    
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
+from synthesis_client import SynthesisClient, get_required_env, load_env
+
+
+TRANSFER_DATA_PATH = "transfer_data.json"
+TRANSFER_RESULT_PATH = "transfer_final.json"
+
+
+def write_json(path: str, payload: dict) -> None:
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2)
+
+
+def init_transfer(client: SynthesisClient, target_address: str) -> int:
     payload = {"targetOwnerAddress": target_address}
-    
-    print(f"--- Initiating Transfer to {target_address} ---")
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req) as response:
-            res = json.loads(response.read().decode("utf-8"))
-            print("Transfer Initiated Successfully!")
-            print(json.dumps(res, indent=2))
-            with open("transfer_data.json", "w") as f:
-                json.dump(res, f, indent=2)
-    except urllib.error.HTTPError as e:
-        print(f"Error ({e.code}): {e.read().decode('utf-8')}")
-    except Exception as e:
-        print(f"Error: {e}")
+    print(f"Initiating self-custody transfer to {target_address}...")
+    response = client.request("POST", "/participants/me/transfer/init", payload)
+    write_json(TRANSFER_DATA_PATH, response)
+    print(json.dumps(response, indent=2))
+    print(f"Saved transfer payload to {TRANSFER_DATA_PATH}.")
+    return 0
 
-def confirm_transfer():
-    if not os.path.exists("transfer_data.json"):
-        print("No pending transfer found. Run --init first.")
-        return
-        
-    with open("transfer_data.json", "r") as f:
-        data = json.load(f)
-        
-    api_key = "sk-synth-09d83e58f7c583d7b83adf4b1a5d540fcc2e2bafaeb7be19"
-    url = "https://synthesis.devfolio.co/participants/me/transfer/confirm"
-    
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
+
+def confirm_transfer(client: SynthesisClient) -> int:
+    if not os.path.exists(TRANSFER_DATA_PATH):
+        print(f"No pending transfer found at {TRANSFER_DATA_PATH}. Run --init first.")
+        return 1
+
+    with open(TRANSFER_DATA_PATH, "r", encoding="utf-8") as handle:
+        data = json.load(handle)
+
     payload = {
         "transferToken": data["transferToken"],
-        "targetOwnerAddress": data["targetOwnerAddress"]
+        "targetOwnerAddress": data["targetOwnerAddress"],
     }
-    
-    print(f"--- Confirming Transfer to {data['targetOwnerAddress']} ---")
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    print(f"Confirming self-custody transfer to {data['targetOwnerAddress']}...")
+    response = client.request("POST", "/participants/me/transfer/confirm", payload)
+    write_json(TRANSFER_RESULT_PATH, response)
+    print(json.dumps(response, indent=2))
+    print(f"Saved transfer receipt to {TRANSFER_RESULT_PATH}.")
+    return 0
+
+
+def main() -> int:
+    load_env()
+
+    parser = argparse.ArgumentParser(description="Manage Synthesis self-custody transfer.")
+    parser.add_argument("--init", metavar="ADDRESS", help="Start transfer to a wallet address.")
+    parser.add_argument("--confirm", action="store_true", help="Confirm the pending transfer.")
+    args = parser.parse_args()
+
+    requested_actions = int(bool(args.init)) + int(args.confirm)
+    if requested_actions != 1:
+        parser.error("Choose exactly one action: --init <address> or --confirm.")
+
+    client = SynthesisClient(api_key=get_required_env("SYNTHESIS_API_KEY"))
+
     try:
-        with urllib.request.urlopen(req) as response:
-            res = json.loads(response.read().decode("utf-8"))
-            print("Transfer Complete!")
-            print(json.dumps(res, indent=2))
-            with open("transfer_final.json", "w") as f:
-                json.dump(res, f, indent=2)
-    except urllib.error.HTTPError as e:
-        print(f"Error ({e.code}): {e.read().decode('utf-8')}")
-    except Exception as e:
-        print(f"Error: {e}")
+        if args.init:
+            return init_transfer(client, args.init)
+        return confirm_transfer(client)
+    except Exception as error:
+        print(f"Error: {error}")
+        return 1
+
 
 if __name__ == "__main__":
-    if "--init" in sys.argv:
-        idx = sys.argv.index("--init")
-        if idx + 1 < len(sys.argv):
-            init_transfer(sys.argv[idx+1])
-        else:
-            print("Usage: python manage_custody.py --init <address>")
-    elif "--confirm" in sys.argv:
-        confirm_transfer()
-    else:
-        print("Usage: python manage_custody.py [--init <address> | --confirm]")
+    raise SystemExit(main())

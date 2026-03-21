@@ -2,6 +2,8 @@
 .env
 *.json
 !catalog.json
+!agent.json
+!agent_log.json
 
 # Python
 __pycache__/
@@ -10,6 +12,8 @@ __pycache__/
 .venv
 venv/
 ENV/
+node_modules/
+.wallets/
 
 # VS Code
 .vscode/
