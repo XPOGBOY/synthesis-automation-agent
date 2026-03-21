@@ -38,6 +38,7 @@ The repo is designed to make those judging signals obvious quickly.
 - Transfer confirmation: [transfer_final.json](transfer_final.json)
 - Submission strategy: [SUBMISSION_PACK.md](SUBMISSION_PACK.md)
 - Demo video script: [DEMO_VIDEO_SCRIPT.md](DEMO_VIDEO_SCRIPT.md)
+- Demo video asset: [assets/demo-video.mp4](assets/demo-video.mp4)
 - Cover image asset: [assets/cover-image.svg](assets/cover-image.svg)
 - Student proof checklist: [STUDENT_TRACK_PROOF.md](STUDENT_TRACK_PROOF.md)
 

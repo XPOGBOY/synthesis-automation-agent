@@ -54,3 +54,9 @@ Built `Antigravity-Agent` for @synthesis_md: an autonomous Python agent that rea
 Use this repo asset for your submission cover image:
 
 - `assets/cover-image.svg`
+
+## Demo Video Asset
+
+Use this repo asset for your submission video once pushed:
+
+- `assets/demo-video.mp4`
