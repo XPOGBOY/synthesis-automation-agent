@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Antigravity-Agent Cover Image</title>
+  <desc id="desc">Cover image for a Synthesis hackathon submission showing autonomy, receipts, and ERC-8004 identity.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09111f"/>
+      <stop offset="55%" stop-color="#10243c"/>
+      <stop offset="100%" stop-color="#1d4f63"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1728" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#14283b" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="50%" stop-color="#7ae582"/>
+      <stop offset="100%" stop-color="#5bc0eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#06101c" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1280" cy="130" r="220" fill="#ffd166" opacity="0.08"/>
+  <circle cx="1490" cy="640" r="260" fill="#5bc0eb" opacity="0.10"/>
+  <circle cx="180" cy="760" r="300" fill="#7ae582" opacity="0.07"/>
+
+  <g filter="url(#shadow)">
+    <rect x="84" y="92" width="1432" height="716" rx="34" fill="url(#panel)" stroke="rgba(255,255,255,0.12)"/>
+  </g>
+
+  <rect x="124" y="132" width="240" height="16" rx="8" fill="#5bc0eb" opacity="0.9"/>
+  <text x="124" y="220" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="700">
+    Antigravity-Agent
+  </text>
+  <text x="124" y="280" fill="#cfe7ef" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="500">
+    Autonomous Synthesis submission agent with ERC-8004 receipts
+  </text>
+
+  <g transform="translate(124 346)">
+    <rect width="556" height="312" rx="26" fill="#0a1523" stroke="#204861"/>
+    <text x="36" y="62" fill="#7ae582" font-family="Consolas, 'Courier New', monospace" font-size="26">discover -&gt; plan -&gt; execute</text>
+    <text x="36" y="108" fill="#5bc0eb" font-family="Consolas, 'Courier New', monospace" font-size="26">verify -&gt; repair -&gt; submit</text>
+    <text x="36" y="170" fill="#f8fafc" font-family="Consolas, 'Courier New', monospace" font-size="22">Tools: urllib, subprocess, Gemini API</text>
+    <text x="36" y="210" fill="#f8fafc" font-family="Consolas, 'Courier New', monospace" font-size="22">Identity: ERC-8004 on Base</text>
+    <text x="36" y="250" fill="#f8fafc" font-family="Consolas, 'Courier New', monospace" font-size="22">Artifacts: agent.json + agent_log.json</text>
+  </g>
+
+  <g transform="translate(744 346)">
+    <rect width="648" height="312" rx="26" fill="#0d1b2a" stroke="#2f6b72"/>
+    <text x="38" y="64" fill="#ffd166" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">Why It Stands Out</text>
+    <text x="38" y="122" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28">Real API execution, not mock outputs</text>
+    <text x="38" y="172" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28">Guardrails before irreversible actions</text>
+    <text x="38" y="222" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28">Published project with onchain receipts</text>
+    <text x="38" y="272" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="28">Student proof and public GitHub artifacts</text>
+  </g>
+
+  <g transform="translate(124 712)">
+    <rect width="1268" height="14" rx="7" fill="url(#accent)"/>
+    <text x="0" y="58" fill="#d5e7ef" font-family="Segoe UI, Arial, sans-serif" font-size="26">
+      Tracks: Let the Agent Cook | Agents With Receipts | Student Founder's Bet
+    </text>
+  </g>
+</svg>

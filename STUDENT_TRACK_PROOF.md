@@ -26,13 +26,6 @@ Visible for verification:
 - University: Guru Gobind Singh Indraprastha University, Delhi
 - Institution: Shri Balwant Institute of Technology
 
-Redact before the final public submission:
-
-- roll number / student number
-- signature
-- any barcode / QR code
-- any additional sensitive identifiers
-
 ## Notes
 
 - Redact sensitive numbers or personal identifiers before committing.

@@ -37,6 +37,8 @@ The repo is designed to make those judging signals obvious quickly.
 - Registration credentials: [final_creds.json](final_creds.json)
 - Transfer confirmation: [transfer_final.json](transfer_final.json)
 - Submission strategy: [SUBMISSION_PACK.md](SUBMISSION_PACK.md)
+- Demo video script: [DEMO_VIDEO_SCRIPT.md](DEMO_VIDEO_SCRIPT.md)
+- Cover image asset: [assets/cover-image.svg](assets/cover-image.svg)
 - Student proof checklist: [STUDENT_TRACK_PROOF.md](STUDENT_TRACK_PROOF.md)
 
 ## Live Proof

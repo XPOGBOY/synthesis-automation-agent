@@ -76,14 +76,25 @@ def build_create_payload(team_uuid: str) -> dict:
     }
 
 
-def build_update_payload() -> dict:
-    return {
+def build_update_payload(
+    video_url: str = "",
+    cover_image_url: str = "",
+    picture_urls: list | None = None,
+) -> dict:
+    payload = {
         "name": DEFAULT_PROJECT_NAME,
         "description": DEFAULT_DESCRIPTION,
         "problemStatement": DEFAULT_PROBLEM_STATEMENT,
         "repoURL": DEFAULT_REPO_URL,
         "submissionMetadata": DEFAULT_METADATA,
     }
+    if video_url:
+        payload["videoURL"] = video_url
+    if cover_image_url:
+        payload["coverImageURL"] = cover_image_url
+    if picture_urls:
+        payload["pictures"] = picture_urls
+    return payload
 
 
 def print_json(data: dict) -> None:
@@ -98,6 +109,14 @@ def main() -> int:
     parser.add_argument("--update", metavar="PROJECT_UUID", help="Update an existing draft.")
     parser.add_argument("--publish", metavar="PROJECT_UUID", help="Publish an existing project.")
     parser.add_argument("--get", metavar="PROJECT_UUID", help="Fetch a project for verification.")
+    parser.add_argument("--video-url", default="", help="Optional video URL to attach on update.")
+    parser.add_argument("--cover-image-url", default="", help="Optional cover image URL to attach on update.")
+    parser.add_argument(
+        "--picture-url",
+        action="append",
+        default=[],
+        help="Optional picture URL to attach on update. Repeat to add multiple.",
+    )
     args = parser.parse_args()
 
     requested_actions = sum(
@@ -117,7 +136,15 @@ def main() -> int:
             return 0
 
         if args.update:
-            response = client.request("POST", f"/projects/{args.update}", build_update_payload())
+            response = client.request(
+                "POST",
+                f"/projects/{args.update}",
+                build_update_payload(
+                    video_url=args.video_url,
+                    cover_image_url=args.cover_image_url,
+                    picture_urls=args.picture_url,
+                ),
+            )
             print("Project updated successfully.")
             print_json(response)
             return 0

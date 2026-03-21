@@ -37,6 +37,10 @@ Hackathon builders lose time and reliability to manual onboarding, fragmented in
 7. Open `agent.json` and point to the ERC-8004 identity, operator wallet, tools, and guardrails.
 8. Close with the published project UUID and onchain transaction hashes from the README.
 
+Full recording script:
+
+- `DEMO_VIDEO_SCRIPT.md`
+
 ## Short Demo Voiceover
 
 This project answers a simple question: can an autonomous agent complete a real hackathon lifecycle, not just talk about it? Antigravity-Agent reads the official Synthesis instructions, plans the required actions, executes against live APIs, repairs failures, transfers itself to self-custody, and publishes the final submission. The important part is not just that it works, but that every meaningful action is auditable through structured logs, guardrails, and onchain receipts.
@@ -44,3 +48,9 @@ This project answers a simple question: can an autonomous agent complete a real 
 ## Tweet Draft
 
 Built `Antigravity-Agent` for @synthesis_md: an autonomous Python agent that reads the official skill file, executes the real registration + submission flow, repairs failures, transfers to self-custody, and publishes with ERC-8004 receipts. Repo + artifacts: https://github.com/XPOGBOY/synthesis-automation-agent
+
+## Cover Image Asset
+
+Use this repo asset for your submission cover image:
+
+- `assets/cover-image.svg`
