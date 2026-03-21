@@ -188,7 +188,7 @@ Current student proof details for this repository:
 - Name: Arjun Madhava
 - School: Shri Balwant Institute of Technology
 - Graduation Year: 2028
-- Telegram Handle: [ADD TELEGRAM HANDLE]
+- Telegram Handle: N/A
 - ETH Conference If Selected: ETHIndia
 - Proof File: [STUDENT_TRACK_PROOF.md](STUDENT_TRACK_PROOF.md)
 - Proof Image: [proofs/student-id-proof.jpeg](proofs/student-id-proof.jpeg)

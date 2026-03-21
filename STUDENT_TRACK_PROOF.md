@@ -5,7 +5,7 @@ Complete this file before judging if you want to maximize eligibility for `Stude
 - Name: Arjun Madhava
 - School: Shri Balwant Institute of Technology
 - Graduation Year: 2028
-- Telegram Handle: [ADD TELEGRAM HANDLE]
+- Telegram Handle: N/A
 - ETH Conference If Selected: ETHIndia
 
 ## Proof of Student Status
